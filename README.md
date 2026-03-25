@@ -6,7 +6,7 @@ This project was designed to simulate a practical tool that could be used by a s
 
 ## Live Demo
 
-https://demo-link.com
+https://kashpl.github.io/solar-investment-dashboard/
 
 ## Preview
 
