@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar Feasibility Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 2l1.2 3.3L16.5 4l-1.3 3.3L18.5 8l-3.3 1.2L16.5 12l-3.3-1.3L12 14l-1.2-3.3L7.5 12l1.3-2.8L5.5 8l3.3-.7L7.5 4l3.3 1.3L12 2z"
+            />
+            <circle cx="12" cy="8" r="2.3"></circle>
+            <path d="M6 20c1.7-3.8 4-5.7 6-5.7s4.3 1.9 6 5.7"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Solar Dashboard</h1>
+          <p>Feasibility & performance analysis</p>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <span class="sidebar-label">Overview</span>
+        <h2>Photovoltaic project intelligence</h2>
+        <p>
+          A clean business-style dashboard to estimate solar generation,
+          savings, payback period, cumulative profit, and long-term ROI.
+        </p>
+      </div>
+
+      <div class="sidebar-card accent-card">
+        <span class="sidebar-label">Highlights</span>
+        <ul class="feature-list">
+          <li>5-year savings projection</li>
+          <li>Base vs optimistic scenario</li>
+          <li>Auto-saved inputs</li>
+          <li>PDF report export</li>
+          <li>Dark and light themes</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card">
+        <span class="sidebar-label">Use Case</span>
+        <p>
+          Built to feel like a practical internal business tool rather than a
+          basic calculator, making it ideal for a portfolio project.
+        </p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="hero">
+        <div class="hero-copy">
+          <span class="hero-tag">Solar project evaluation platform</span>
+          <h2>Make technical and financial solar analysis easier to visualize</h2>
+          <p>
+            Explore project viability with realistic assumptions, long-term
+            savings projections, and a polished dashboard experience.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <button id="themeToggleBtn" class="secondary-btn">Toggle Theme</button>
+          <button id="sampleBtn" class="secondary-btn">Load Sample Data</button>
+          <button id="resetBtn" class="secondary-btn">Reset</button>
+          <button id="calculateBtn" class="primary-btn">Run Analysis</button>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Project Inputs</h3>
+            <p>Provide system and financial assumptions for the analysis.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="systemSize">System Size (kWp)</label>
+            <input type="number" id="systemSize" placeholder="e.g. 75" step="0.1" />
+          </div>
+
+          <div class="form-group">
+            <label for="irradiation">Average Irradiation (kWh/m²/day)</label>
+            <input type="number" id="irradiation" placeholder="e.g. 5.4" step="0.1" />
+          </div>
+
+          <div class="form-group">
+            <label for="performanceRatio">Performance Ratio (%)</label>
+            <input type="number" id="performanceRatio" placeholder="e.g. 80" step="0.1" />
+          </div>
+
+          <div class="form-group">
+            <label for="systemLosses">System Losses (%)</label>
+            <input type="number" id="systemLosses" placeholder="e.g. 8" step="0.1" />
+          </div>
+
+          <div class="form-group">
+            <label for="moduleDegradation">Annual Module Degradation (%)</label>
+            <input type="number" id="moduleDegradation" placeholder="e.g. 0.7" step="0.1" />
+          </div>
+
+          <div class="form-group">
+            <label for="energyTariff">Energy Tariff ($/kWh)</label>
+            <input type="number" id="energyTariff" placeholder="e.g. 0.18" step="0.01" />
+          </div>
+
+          <div class="form-group">
+            <label for="annualTariffIncrease">Annual Tariff Increase (%)</label>
+            <input type="number" id="annualTariffIncrease" placeholder="e.g. 6" step="0.1" />
+          </div>
+
+          <div class="form-group">
+            <label for="projectCost">Initial Investment ($)</label>
+            <input type="number" id="projectCost" placeholder="e.g. 42000" step="100" />
+          </div>
+
+          <div class="form-group">
+            <label for="annualMaintenance">Annual Maintenance Cost ($)</label>
+            <input type="number" id="annualMaintenance" placeholder="e.g. 500" step="10" />
+          </div>
+        </div>
+
+        <div id="validationMessage" class="validation-message hidden"></div>
+      </section>
+
+      <section class="metrics-grid">
+        <article class="metric-card">
+          <div class="metric-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"></path>
+            </svg>
+          </div>
+          <span class="metric-label">Monthly Generation</span>
+          <h3 id="monthlyGeneration">0 kWh</h3>
+          <p>Estimated average monthly energy output</p>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v18M16.5 7.5c0-1.9-1.8-3.5-4.5-3.5S7.5 5.2 7.5 7c0 5 9 2.2 9 7 0 1.9-1.8 4-4.5 4S7.5 16.3 7.5 14.5"></path>
+            </svg>
+          </div>
+          <span class="metric-label">Monthly Savings</span>
+          <h3 id="monthlySavings">$0.00</h3>
+          <p>Expected reduction in utility cost</p>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12h18M12 3v18"></path>
+              <circle cx="12" cy="12" r="8"></circle>
+            </svg>
+          </div>
+          <span class="metric-label">Annual Net Savings</span>
+          <h3 id="annualSavings">$0.00</h3>
+          <p>First-year projected result after maintenance</p>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8"></circle>
+              <path d="M12 8v4l3 2"></path>
+            </svg>
+          </div>
+          <span class="metric-label">Payback Period</span>
+          <h3 id="paybackPeriod">0 years</h3>
+          <p>Estimated time to recover the investment</p>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 18l5-6 4 3 7-9"></path>
+              <path d="M16 6h4v4"></path>
+            </svg>
+          </div>
+          <span class="metric-label">5-Year Net Profit</span>
+          <h3 id="fiveYearProfit">$0.00</h3>
+          <p>Total projected profit after five years</p>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 16l5-5 4 3 7-8"></path>
+              <path d="M17 6h3v3"></path>
+            </svg>
+          </div>
+          <span class="metric-label">Real ROI</span>
+          <h3 id="realROI">0%</h3>
+          <p>Return on investment based on net profit</p>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>5-Year Projection</h3>
+              <p>Cumulative net savings compared with initial investment.</p>
+            </div>
+            <button id="downloadPdfBtn" class="secondary-btn">Export PDF</button>
+          </div>
+
+          <div class="chart-wrapper">
+            <canvas id="savingsChart"></canvas>
+          </div>
+        </div>
+
+        <div class="stack-column">
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Executive Summary</h3>
+                <p>Readable interpretation of the project outlook.</p>
+              </div>
+            </div>
+
+            <div id="summaryBox" class="summary-box">
+              Enter the project inputs and click <strong>Run Analysis</strong> to generate a full solar feasibility summary.
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Scenario Comparison</h3>
+                <p>Quick comparison between current assumptions and an optimistic case.</p>
+              </div>
+            </div>
+
+            <div class="scenario-grid">
+              <div class="scenario-card">
+                <span class="scenario-label">Base Case</span>
+                <h4 id="baseScenarioValue">$0.00</h4>
+                <p>5-year net profit with current assumptions</p>
+              </div>
+
+              <div class="scenario-card optimistic">
+                <span class="scenario-label">Optimistic Case</span>
+                <h4 id="optimisticScenarioValue">$0.00</h4>
+                <p>Improved outcome with slightly stronger operating assumptions</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
